@@ -1,5 +1,8 @@
 php/
 
+# Node (local lessc for LESS validation)
+node_modules/
+
 # General
 .DS_Store
 .AppleDouble

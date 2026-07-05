@@ -1,29 +1,36 @@
-name: Compile less
-on: [push]
+name: Validate LESS
+
+# OJS compiles this theme's LESS at runtime, so there is no compiled CSS to
+# commit. This workflow just proves the LESS still parses on every push and PR,
+# catching syntax errors before they reach a journal.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
 
-      # first, compile the less
-      - uses: NaturalHistoryMuseum/compile-frontend-actions/less@v1.1.0
-        # give this step an id so that we can reference its outputs in the next step
-        id: less
+      - uses: actions/setup-node@v4
         with:
-          target: 'styles/jlm.less'
-          destination: 'docs/jlm.css'
+          node-version: '20'
 
-      - name: Commit and push changes
-        if: steps.js.outputs.modified != '[]'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODIFIED: ${{ steps.js.outputs.modified }}
+      - name: Install lessc
+        run: npm install --global less@4
+
+      - name: Compile fonts (standalone stylesheet)
+        run: lessc --modify-var='font-path=fonts/' jlmTheme/fonts/index.less /dev/null
+
+      - name: Compile theme styles (with parent-theme stub)
         run: |
-          git config user.name "Compile action on behalf of $GITHUB_ACTOR"
-          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
-          git checkout `echo $GITHUB_REF | cut -d'/' -f3-`
-          git add `echo $MODIFIED | jq -r 'join(" ")'`
-          git commit -a -m "[bot] Update production frontend files"
-          git push "https://$GITHUB_ACTOR:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" `echo $GITHUB_REF | cut -d'/' -f3-`
+          cat .github/ci/pkp-stub.less jlmTheme/styles/index.less > /tmp/jlm-full.less
+          lessc --include-path=jlmTheme/styles /tmp/jlm-full.less /dev/null
 

@@ -5,6 +5,20 @@ All notable changes to the JLM Theme for OJS 3.x will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-07-05
+
+### Changed
+- Rewrote the CI workflow (`.github/workflows/compile.yml`) from a broken auto-commit job into a **Validate LESS** workflow with pinned actions (`actions/checkout@v4`, `actions/setup-node@v4`). It compiles `fonts/index.less` and the theme styles on every push and PR to catch syntax errors. The old workflow targeted files that no longer exist (`styles/jlm.less` → `docs/jlm.css`) and never ran its commit step (typo'd `steps.js` output reference).
+- Rewrote `readme.md` following the project style guide: install (tarball and by-hand), one-file customisation via `variables.less`, a local LESS validation recipe, OJS compatibility, and licenses.
+- Replaced the aspirational 8-week `PLAN.md` and 100-item `TODO.md` with a proportional maintenance plan for a single-journal theme.
+
+### Added
+- `.github/ci/pkp-stub.less` — a CI-only stub for the parent OJS/pkp-lib theme variables and mixins (`.pkp_helpers_clear`, `.fa`, `@radius`, Font Awesome glyph vars, …), so standalone `lessc` can validate this child theme's LESS.
+- `docs/assets/icon.png` — monochrome line-art project icon.
+
+### Verified
+- The full theme LESS compiles cleanly: `fonts/index.less` standalone, and `styles/index.less` with the parent-theme stub (lessc 4, exit 0).
+
 ## [Unreleased] - 2025-06-29
 
 ### Added

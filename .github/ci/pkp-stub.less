@@ -1,0 +1,25 @@
+// CI-only stub for OJS / pkp-lib parent-theme symbols.
+//
+// jlmTheme is a *child* theme: at runtime OJS appends `styles/index.less` to
+// the parent default theme's stylesheet, where these variables and mixins are
+// already defined. A standalone `lessc` has no parent to inherit from, so this
+// stub supplies just enough to let CI validate this theme's own LESS syntax.
+// Values are placeholders — the real ones live in pkp-lib, not here.
+
+// Parent-theme variables referenced by jlmTheme styles.
+@bg-border           : #ddd;
+@nav-menu-height     : 40px;
+@no-sidebar-margins  : 0;
+@font-site-title     : 28px;
+@radius              : 3px;
+@link                : #000a41;
+
+// Font Awesome glyph variables.
+@fa-var-chevron-left : "\f053";
+@fa-var-chevron-right: "\f054";
+@fa-var-arrow-left   : "\f060";
+@fa-var-download     : "\f019";
+
+// Parent-theme mixins called from jlmTheme styles.
+.fa()                {}
+.pkp_helpers_clear() {}
