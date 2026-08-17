@@ -30,3 +30,8 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+coverage.xml
+.coverage
+htmlcov/
+*.pyc
+__pycache__/
