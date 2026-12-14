@@ -20,8 +20,6 @@
 ini_set('display_errors', 0); // TODO
 error_reporting(E_ERROR); // TODO
 
-require_once('JLMThemePlugin.inc.php');
+require_once 'JLMThemePlugin.inc.php';
 
 return new JLMThemePlugin();
-
-?>
